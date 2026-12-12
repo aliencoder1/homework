@@ -1,0 +1,23 @@
+══ 第一段：模型开始干活 ══
+运行结果： {'status': 'AWAITING_APPROVAL', 'steps': 3, 'tool_calls': 2, 'applied': [], 'pending': 'f8c73835', 'answer': None}
+文档存在吗： False
+
+══ 第二段：人来审批（这里用脚本代替人，审批人写的是 demo-lead）══
+批准之后，文档存在吗： False
+
+══ 第三段：恢复 ══
+运行结果： {'status': 'COMPLETED', 'steps': 4, 'tool_calls': 2, 'applied': ['f8c73835'], 'pending': None, 'answer': '已写好 docs/login-flow.md'}
+文档存在吗： True
+
+══ 审计日志（一行一件事）══
+  1  run.started          {}
+  2  gate.allowed         {'tool': 'read_file'}
+  3  tool.executed        {'tool': 'read_file'}
+  4  gate.denied          {'tool': 'read_file', 'stage': 'sandbox', 'code': 'PATH_OUTSIDE_WORKSPACE'}
+  5  gate.allowed         {'tool': 'write_file'}
+  6  approval.requested   {'ticket': 'f8c73835', 'tool': 'write_file', 'path': 'docs/login-flow.md'}
+  7  run.stopped          {'status': 'AWAITING_APPROVAL', 'steps': 3}
+  8  approval.decided     {'ticket': 'f8c73835', 'approver': 'demo-lead', 'status': 'approved'}
+  9  write.applied        {'ticket': 'f8c73835', 'path': 'docs/login-flow.md'}
+ 10  run.resumed          {'outcome': 'APPLIED'}
+ 11  run.stopped          {'status': 'COMPLETED', 'steps': 4}

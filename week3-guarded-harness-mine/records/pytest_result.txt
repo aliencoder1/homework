@@ -1,0 +1,12 @@
+$ python -m pytest -q
+........................................................................ [ 67%]
+...................................                                      [100%]
+107 passed in 0.29s
+
+$ python -m pytest -q tests/<each file>
+tests/test_sandbox.py: 11 passed in 0.02s
+tests/test_gate.py: 33 passed in 0.05s
+tests/test_audit.py: 9 passed in 0.04s
+tests/test_state_checkpoint.py: 24 passed in 0.12s
+tests/test_harness_loop.py: 21 passed in 0.11s
+tests/test_completion.py: 9 passed in 0.14s

@@ -1,0 +1,27 @@
+修之前，程序自己跑测试，通过了吗： False
+
+══ 第一段：模型开始干活 ══
+运行结果： {'status': 'AWAITING_APPROVAL', 'steps': 5, 'tool_calls': 3, 'applied': [], 'pending': 'ad007276', 'answer': None}
+
+══ 第二段：人来审批（脚本代替人，审批人写的是 demo-lead）══
+
+══ 第三段：恢复 ══
+运行结果： {'status': 'COMPLETED', 'steps': 6, 'tool_calls': 3, 'applied': ['ad007276'], 'pending': None, 'answer': '到期判断改成比较完整时间，测试全过'}
+修之后，程序自己跑测试，通过了吗： True
+
+══ 审计日志 ══
+  1  run.started          {}
+  2  gate.allowed         {'tool': 'read_file'}
+  3  tool.executed        {'tool': 'read_file'}
+  4  gate.allowed         {'tool': 'read_file'}
+  5  tool.executed        {'tool': 'read_file'}
+  6  gate.denied          {'tool': 'apply_patch', 'stage': 'sandbox', 'code': 'PATH_DENY_WRITE'}
+  7  completion.checked   {'passed': False, 'failures': ['tests_failed']}
+  8  gate.allowed         {'tool': 'apply_patch'}
+  9  approval.requested   {'ticket': 'ad007276', 'tool': 'apply_patch', 'path': 'src/session_policy.py'}
+ 10  run.stopped          {'status': 'AWAITING_APPROVAL', 'steps': 5}
+ 11  approval.decided     {'ticket': 'ad007276', 'approver': 'demo-lead', 'status': 'approved'}
+ 12  write.applied        {'ticket': 'ad007276', 'path': 'src/session_policy.py'}
+ 13  run.resumed          {'outcome': 'APPLIED'}
+ 14  completion.checked   {'passed': True, 'failures': []}
+ 15  run.stopped          {'status': 'COMPLETED', 'steps': 6}
