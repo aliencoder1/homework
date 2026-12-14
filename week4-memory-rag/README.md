@@ -49,3 +49,23 @@ python query.py           # 回答：20 分钟 [1][4]，引用来自 corpus_v2/
 
 - `StorageContext.from_defaults(persist_dir=…)` 是加载已有索引的意思，首次建库不能传。
 - `index.delete_nodes(ids)` 默认只删向量库。第一次更新后节点库还留着 10 个旧节点，BM25 那一路仍能搜到「登录会话 30 分钟」的旧分块，而最终回答已经是 20 分钟。加 `delete_from_docstore=True` 后三处一致。
+
+## 截图
+
+第一题（`q1-memory/screenshots/`）：
+
+| 步骤 | 截图 |
+| --- | --- |
+| 写入，返回保存路径 | ![](q1-memory/screenshots/1-写入-返回保存路径.webp) |
+| 新会话查找并核对 | ![](q1-memory/screenshots/2-新会话-查找并核对.webp) |
+| 迁移后更新 | ![](q1-memory/screenshots/3a-迁移后更新.webp) |
+| 删除后重写 | ![](q1-memory/screenshots/3b-删除后重写.webp) |
+
+第二题（`q2-hybrid-rag/screenshots/`）：
+
+| 步骤 | 截图 |
+| --- | --- |
+| 建库结果 | ![](q2-hybrid-rag/screenshots/1-建库结果.webp) |
+| 向量与 BM25 | ![](q2-hybrid-rag/screenshots/2a-向量与BM25.webp) |
+| 混合与回答 | ![](q2-hybrid-rag/screenshots/2b-混合与回答.webp) |
+| 更新后的查询与回答 | ![](q2-hybrid-rag/screenshots/3-更新后的查询与回答.webp) |

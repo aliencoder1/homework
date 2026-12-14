@@ -1,5 +1,4 @@
 models/
 storage/
-screenshots/
 .pytest_cache/
 __pycache__/
